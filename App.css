@@ -1,0 +1,485 @@
+/* src/App.css */
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f7fa; /* Soft, neutral background to reduce eye strain */
+  color: #333;
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ===== MAIN APP CONTAINER ===== */
+.App {
+  min-height: 100vh;
+  display: grid;
+  /* Grid Definition for Clinical Dashboard Layout:
+     - Left column (1.5fr): Patient Info & Controls (Primary Focus)
+     - Middle column (2.5fr): Large Visualization Area (EEG & Heatmap)
+     - Right column (1fr): Alert Panel for immediate clinical review */
+  grid-template-columns: 1.5fr 2.5fr 1fr;
+  grid-template-rows: auto 1fr; /* Header row, then content row */
+  gap: 1.5rem; /* Consistent spacing for visual clarity */
+  padding: 1.5rem;
+  max-width: 2200px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER SECTION ===== */
+.app-header {
+  grid-column: 1 / -1; /* Spans all columns */
+  background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%); /* Professional gradient */
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(44, 62, 80, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  border-bottom: 4px solid #3498db; /* Accent color for visual anchor */
+}
+
+.header-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 400;
+  margin-top: 0.3rem;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #2ecc71; /* Green for 'all systems go' */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ===== LEFT COLUMN - PATIENT INFO & CONTROLS ===== */
+.patient-section {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===== CENTER COLUMN - VISUALIZATION ===== */
+.visualization-section {
+  grid-row: 2;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e1e8ed;
+}
+
+.viz-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.viz-title {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  font-weight: 600;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid #ecf0f1;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== RIGHT COLUMN - ALERTS ===== */
+.alerts-section {
+  grid-row: 2;
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #e1e8ed;
+}
+
+/* ===== CARD STYLES (Consistent component styling) ===== */
+.viz-card, .panel-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid #edf2f7;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.viz-card:hover, .panel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1400px) {
+  .App {
+    grid-template-columns: 1.2fr 1.8fr 1fr;
+    gap: 1.2rem;
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .App {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+  
+  .app-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  
+  .patient-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .visualization-section {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+  
+  .alerts-section {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .App {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+  
+  .app-header {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .patient-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .visualization-section {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  
+  .alerts-section {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-style: italic;
+  color: #7f8c8d;
+}
+
+/* ===== SESSION LOADER ===== */
+.session-loader {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+  border: 1px solid #e1e8ed;
+}
+
+.session-loader h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.loader-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loader-controls select,
+.loader-controls button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  border: 1px solid #ddd;
+}
+
+.loader-controls select {
+  background: #f8f9fa;
+  cursor: pointer;
+}
+
+.load-btn {
+  background: #3498db !important;
+  color: white !important;
+  border: none !important;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.load-btn:hover:not(:disabled) {
+  background: #2980b9 !important;
+}
+
+.load-btn:disabled {
+  background: #bdc3c7 !important;
+  cursor: not-allowed;
+}
+
+/* ===== PLAYBACK CONTROLS ===== */
+.playback-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.playback-controls button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.playback-controls button:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+.playback-controls button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.scan-btn {
+  background: #9b59b6 !important;
+}
+
+.scan-btn:hover:not(:disabled) {
+  background: #8e44ad !important;
+}
+
+.time-display {
+  padding: 8px 15px;
+  background: #2c3e50;
+  color: white;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.time-slider {
+  flex: 1;
+  min-width: 200px;
+  height: 8px;
+  cursor: pointer;
+}
+
+/* ===== PREDICTION DISPLAY ===== */
+.prediction-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.prediction-display.normal {
+  background: #e8f8f5;
+  border: 2px solid #2ecc71;
+  color: #27ae60;
+}
+
+.prediction-display.seizure {
+  background: #fdedec;
+  border: 2px solid #e74c3c;
+  color: #c0392b;
+  animation: pulse-alert 1s infinite;
+}
+
+@keyframes pulse-alert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.prediction-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.prediction-confidence {
+  font-size: 1rem;
+}
+
+.prediction-probs {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* ===== PLACEHOLDER ===== */
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* ===== STATUS INDICATOR COLORS ===== */
+.status-indicator.connected {
+  background-color: #2ecc71;
+}
+
+.status-indicator.disconnected {
+  background-color: #e74c3c;
+}
+
+/* ===== EXPORT DROPDOWN ===== */
+.export-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.export-btn {
+  background: #27ae60 !important;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.export-btn:hover {
+  background: #219a52 !important;
+}
+
+.export-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 1000;
+  margin-top: 5px;
+}
+
+.export-dropdown:hover .export-menu {
+  display: block;
+}
+
+.export-menu button {
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  background: white;
+  border: none;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.export-menu button:hover {
+  background: #f5f5f5;
+}
+
+.export-menu button:last-child {
+  border-bottom: none;
+}

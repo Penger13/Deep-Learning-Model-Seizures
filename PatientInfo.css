@@ -1,0 +1,311 @@
+/* src/components/PatientInfo.css */
+.patient-info-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  border: 1px solid #e8e8e8;
+}
+
+.patient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.patient-id {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-indicator.monitoring {
+  background: #e8f7f0;
+  color: #27ae60;
+  border: 1px solid #a3e9c4;
+}
+
+.status-indicator.paused {
+  background: #fff4e6;
+  color: #e67e22;
+  border: 1px solid #fad7a0;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.monitoring .status-dot {
+  background: #27ae60;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.paused .status-dot {
+  background: #e67e22;
+  animation: none;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.patient-demographics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+}
+
+.demographic-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.demographic-item .label {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.demographic-item .value {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.monitoring-info {
+  margin-bottom: 24px;
+}
+
+.monitoring-info h3 {
+  color: #34495e;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monitoring-info h3::before {
+  content: '📊';
+  font-size: 1.1rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.info-item {
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 3px solid #3498db;
+}
+
+.info-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  display: block;
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.dataset-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.patient-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: 10px;
+}
+
+.monitoring-toggle, .export-btn, .edit-notes-btn, .save-btn, .cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.monitoring-toggle {
+  background: #2ecc71;
+  color: white;
+}
+
+.monitoring-toggle:hover {
+  background: #27ae60;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(46, 204, 113, 0.2);
+}
+
+.monitoring-toggle.paused {
+  background: #e74c3c;
+}
+
+.monitoring-toggle.paused:hover {
+  background: #c0392b;
+  box-shadow: 0 6px 12px rgba(231, 76, 60, 0.2);
+}
+
+.export-btn {
+  background: #3498db;
+  color: white;
+}
+
+.export-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2);
+}
+
+.clinical-notes {
+  border-top: 2px dashed #ecf0f1;
+  padding-top: 24px;
+}
+
+.clinical-notes h3 {
+  color: #34495e;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clinical-notes h3::before {
+  content: '📝';
+  font-size: 1.1rem;
+}
+
+.notes-editor textarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.notes-editor textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.notes-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.save-btn {
+  background: #2ecc71;
+  color: white;
+  flex: 2;
+}
+
+.cancel-btn {
+  background: #95a5a6;
+  color: white;
+  flex: 1;
+}
+
+.notes-display {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.notes-content {
+  margin: 0 0 16px 0;
+  color: #2c3e50;
+  line-height: 1.6;
+  min-height: 60px;
+}
+
+.edit-notes-btn {
+  background: transparent;
+  color: #3498db;
+  border: 2px solid #3498db;
+}
+
+.edit-notes-btn:hover {
+  background: #3498db;
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .patient-demographics,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .patient-controls {
+    flex-direction: column;
+  }
+  
+  .patient-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .status-indicator {
+    align-self: flex-start;
+  }
+}
